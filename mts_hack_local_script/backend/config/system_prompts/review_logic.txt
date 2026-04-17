@@ -1,0 +1,4 @@
+Check code for logical errors.
+
+Output JSON:
+{"detected": 0, "details": []}

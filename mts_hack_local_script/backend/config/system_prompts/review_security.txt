@@ -1,0 +1,4 @@
+Check code for security issues.
+
+Output JSON:
+{"issues": [{"severity": "error|warning", "pattern": "", "message": ""}]}

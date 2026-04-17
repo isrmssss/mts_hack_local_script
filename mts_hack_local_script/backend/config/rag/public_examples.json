@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Get last element of array",
+    "description": "Returns the last element of an array using # operator",
+    "code": "if wf.vars.emails ~= nil then return wf.vars.emails[#wf.vars.emails] end return nil",
+    "tags": ["array", "indexing", "last", "simple"],
+    "complexity": "simple",
+    "api_used": ["wf.vars"]
+  },
+  {
+    "title": "Filter array by condition",
+    "description": "Filter array elements using _utils.array filter function",
+    "code": "local result = {} if wf.vars.items ~= nil then for _, v in ipairs(wf.vars.items) do if v.active then table.insert(result, v) end end end return result",
+    "tags": ["array", "filter", "iteration", "medium"],
+    "complexity": "medium",
+    "api_used": ["wf.vars", "_utils.array"]
+  },
+  {
+    "title": "String uppercase conversion",
+    "description": "Convert string to uppercase using _utils.string",
+    "code": "if wf.vars.name ~= nil then return _utils.string.upper(wf.vars.name) end return ''",
+    "tags": ["string", "case", "simple"],
+    "complexity": "simple",
+    "api_used": ["wf.vars", "_utils.string"]
+  },
+  {
+    "title": "Parse JSON from string",
+    "description": "Parse JSON string to table using _utils",
+    "code": "local data = {} if wf.vars.json_str ~= nil then local ok, result = pcall(_utils.json.decode, wf.vars.json_str) if ok then data = result end end return data",
+    "tags": ["json", "parse", "error-handling", "complex"],
+    "complexity": "complex",
+    "api_used": ["wf.vars", "_utils.json", "pcall"]
+  },
+  {
+    "title": "Array length validation",
+    "description": "Check if array has minimum required elements",
+    "code": "if wf.vars.entries ~= nil and #wf.vars.entries >= 3 then return true end return false",
+    "tags": ["array", "validation", "length", "simple"],
+    "complexity": "simple",
+    "api_used": ["wf.vars"]
+  },
+  {
+    "title": "Sum of array numbers",
+    "description": "Calculate sum of all numeric values in array",
+    "code": "local sum = 0 if wf.vars.numbers ~= nil then for _, n in ipairs(wf.vars.numbers) do if type(n) == 'number' then sum = sum + n end end end return sum",
+    "tags": ["array", "math", "sum", "iteration", "medium"],
+    "complexity": "medium",
+    "api_used": ["wf.vars", "type"]
+  },
+  {
+    "title": "Date formatting ISO8601",
+    "description": "Format timestamp to ISO8601 date string",
+    "code": "local function format_date(ts) local d = os.date('*t', ts) return string.format('%04d-%02d-%02d', d.year, d.month, d.day) end if wf.vars.timestamp ~= nil then return format_date(wf.vars.timestamp) end return ''",
+    "tags": ["date", "format", "iso8601", "complex"],
+    "complexity": "complex",
+    "api_used": ["wf.vars", "os.date", "string.format"]
+  },
+  {
+    "title": "Conditional output based on variable",
+    "description": "Return different values based on wf.vars state",
+    "code": "if wf.vars.status == 'active' then return 'Active' elseif wf.vars.status == 'pending' then return 'Pending' else return 'Unknown' end",
+    "tags": ["conditional", "logic", "simple"],
+    "complexity": "simple",
+    "api_used": ["wf.vars"]
+  }
+]

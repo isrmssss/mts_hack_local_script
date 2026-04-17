@@ -1,0 +1,50 @@
+[
+    {
+        "title": "Get last element of array",
+        "code": "return wf.vars.emails[#wf.vars.emails]",
+        "tags": ["array", "indexing", "last"],
+        "complexity": "simple"
+    },
+    {
+        "title": "Iterate array elements",
+        "code": "for i = 1, #wf.vars.items do local item = wf.vars.items[i] end",
+        "tags": ["array", "iteration", "loop"],
+        "complexity": "simple"
+    },
+    {
+        "title": "Check for nil value",
+        "code": "if wf.vars.name ~= nil then return wf.vars.name end",
+        "tags": ["nil", "check", "conditional"],
+        "complexity": "simple"
+    },
+    {
+        "title": "Insert into array",
+        "code": "table.insert(wf.vars.results, {id = 1, value = 'test'})",
+        "tags": ["table", "insert", "array"],
+        "complexity": "simple"
+    },
+    {
+        "title": "Filter array by condition",
+        "code": "local filtered = {} for _, v in ipairs(wf.vars.items) do if v.active then table.insert(filtered, v) end end return filtered",
+        "tags": ["array", "filter", "conditional"],
+        "complexity": "medium"
+    },
+    {
+        "title": "Map array transformation",
+        "code": "local mapped = {} for _, v in ipairs(wf.vars.items) do table.insert(mapped, {name = v.name .. '_processed'}) end return mapped",
+        "tags": ["array", "map", "transformation"],
+        "complexity": "medium"
+    },
+    {
+        "title": "Get array length safely",
+        "code": "return wf.vars.items and #wf.vars.items or 0",
+        "tags": ["array", "length", "safe"],
+        "complexity": "simple"
+    },
+    {
+        "title": "Merge two arrays",
+        "code": "for _, v in ipairs(wf.vars.second) do table.insert(wf.vars.first, v) end return wf.vars.first",
+        "tags": ["array", "merge", "concat"],
+        "complexity": "medium"
+    }
+]

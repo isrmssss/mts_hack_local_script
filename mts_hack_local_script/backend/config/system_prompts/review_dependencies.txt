@@ -1,0 +1,4 @@
+Check code for valid dependencies.
+
+Output JSON:
+{"valid": true/false, "issues": []}
